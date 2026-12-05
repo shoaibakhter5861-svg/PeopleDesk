@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PeopleDesk | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">P</div>
+          <h2>PeopleDesk</h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+          <a href="#employees" class="nav-link">♙ Employees</a>
+          <a href="#leaves" class="nav-link">▤ Leave Requests</a>
+          <a href="#attendance" class="nav-link">◷ Attendance</a>
+          <a href="#settings" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="profile">
+            <div class="avatar">AD</div>
+            <div>
+              <strong>Admin User</strong>
+              <small>Administrator</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's what's happening today.</p>
+          </div>
+          <div class="topbar-right">
+            <span class="notification">♧</span>
+            <span class="admin-name">Admin</span>
+            <button class="logout-btn" id="logoutButton" type="button">
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="content-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple">♙</div>
+              <p>Total Employees</p>
+              <h2 id="totalEmployees">0</h2>
+              <small>Company workforce</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">✓</div>
+              <p>Present Today</p>
+              <h2>105</h2>
+              <small>Employees present</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange">◷</div>
+              <p>On Leave</p>
+              <h2>10</h2>
+              <small>Currently on leave</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon blue">▤</div>
+              <p>Pending Requests</p>
+              <h2 id="pendingRequests">0</h2>
+              <small>Awaiting approval</small>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel employee-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Recent Employees</h3>
+                  <p>Latest employee records</p>
+                </div>
+                <button
+                  class="primary-btn"
+                  type="button"
+                  onclick="openEmployeeModal()"
+                >
+                  + Add Employee
+                </button>
+              </div>
+
+              <div class="table-container">
+                <table id="recentEmployeeTable">
+                  <thead>
+                    <tr>
+                      <th>Employee</th>
+                      <th>Department</th>
+                      <th>Position</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel leave-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Leave Requests</h3>
+                  <p>Recent requests</p>
+                </div>
+              </div>
+              <div id="leaveSummary" class="leave-list">
+                <p class="empty-state">No leave requests yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="employees" class="panel secondary-section">
+          <div class="panel-header">
+            <div>
+              <h3>Employee Management</h3>
+              <p>Manage your company employees</p>
+            </div>
+            <button
+              class="primary-btn"
+              type="button"
+              onclick="openEmployeeModal()"
+            >
+              + Add Employee
+            </button>
+          </div>
+
+          <div class="search-box">
+            <input
+              id="employeeSearch"
+              type="search"
+              placeholder="Search employees..."
+            />
+          </div>
+
+          <div class="table-container">
+            <table id="employeeTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Position</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="leaves" class="panel secondary-section">
+          <div class="panel-header">
+            <div>
+              <h3>Leave Requests</h3>
+              <p>Submit and review leave requests</p>
+            </div>
+          </div>
+
+          <form id="leaveForm" class="leave-form">
+            <label>
+              Employee
+              <select id="leaveEmployee" required>
+                <option value="">Select employee</option>
+              </select>
+            </label>
+
+            <label>
+              Leave type
+              <select id="leaveType" required>
+                <option value="">Select type</option>
+                <option>Casual</option>
+                <option>Sick</option>
+                <option>Annual</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Start date
+              <input id="leaveStart" type="date" required />
+            </label>
+
+            <label>
+              End date
+              <input id="leaveEnd" type="date" required />
+            </label>
+
+            <label class="leave-reason">
+              Reason
+              <input
+                id="leaveReason"
+                type="text"
+                maxlength="120"
+                placeholder="Short reason"
+                required
+              />
+            </label>
+
+            <button class="primary-btn" type="submit">Submit Request</button>
+          </form>
+
+          <div class="table-container">
+            <table id="leaveTable">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Type</th>
+                  <th>Dates</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="attendance" class="panel secondary-section">
+          <h3>Attendance Management</h3>
+          <p class="section-note">
+            Attendance records and reports will appear here.
+          </p>
+        </section>
+
+        <section id="settings" class="panel secondary-section">
+          <h3>Settings</h3>
+          <div class="settings-item">
+            <div>
+              <strong>Profile Settings</strong>
+              <p>Manage your administrator profile.</p>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="settings-item">
+            <div>
+              <strong>System Settings</strong>
+              <p>Manage application preferences.</p>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="settings-item">
+            <div>
+              <strong>Security</strong>
+              <p>Manage your account security.</p>
+            </div>
+            <span>›</span>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          © 2026 PeopleDesk. All rights reserved.
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal" id="employeeModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="employeeModalTitle">Add New Employee</h3>
+          <button
+            type="button"
+            onclick="closeEmployeeModal()"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="employeeForm">
+          <label for="employeeName">Full Name</label>
+          <input
+            type="text"
+            id="employeeName"
+            placeholder="Enter employee name"
+            required
+          />
+
+          <label for="employeeEmail">Email Address</label>
+          <input
+            type="email"
+            id="employeeEmail"
+            placeholder="Enter email"
+            required
+          />
+
+          <label for="employeeDepartment">Department</label>
+          <select id="employeeDepartment" required>
+            <option value="">Select department</option>
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+          </select>
+
+          <label for="employeePosition">Position</label>
+          <input
+            type="text"
+            id="employeePosition"
+            placeholder="Enter job position"
+            required
+          />
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeEmployeeModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn">Save Employee</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div class="modal" id="passwordModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Change Password</h3>
+          <button type="button" id="closePasswordModal" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <form id="passwordForm">
+          <label for="currentPassword">Current Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="currentPassword"
+              placeholder="Enter current password"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="currentPassword"
+            >
+              Show
+            </button>
+          </div>
+
+          <label for="newPassword">New Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="Enter new password"
+              minlength="8"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="newPassword"
+            >
+              Show
+            </button>
+          </div>
+
+          <label for="confirmPassword">Confirm New Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm new password"
+              minlength="8"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              data-target="confirmPassword"
+            >
+              Show
+            </button>
+          </div>
+
+          <p
+            id="passwordMessage"
+            class="password-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="cancelPasswordModal">
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn">Change Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
